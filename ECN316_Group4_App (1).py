@@ -645,24 +645,7 @@ if not st.session_state["generated"]:
         st.success(
             f"✅ **{asset1_name}** and **{asset2_name}** selected — hit **🚀 Generate Portfolio** in the sidebar to run the optimiser."
         )
-
-    st.markdown("---")
-    st.markdown("#### Available Stocks")
-    stock_rows = [k for k in STOCK_NAMES if k != "— Select a stock —"]
-    cols = st.columns(4)
-    for i, s in enumerate(stock_rows):
-        d = STOCK_DATA[s]
-        cols[i % 4].markdown(
-            f"""
-            <div style="background:#f9fbe7;border:1px solid #dcedc8;border-radius:10px;
-                        padding:10px 12px;margin-bottom:10px;font-size:0.85rem;">
-                <strong>{s}</strong><br/>
-                Return: {d['r']}% &nbsp;|&nbsp; SD: {d['sd']}%<br/>
-                ESG: {d['esg']} &nbsp;|&nbsp; Controversy: {d['controversy']}
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        
     st.stop()
 
 # ── From here on: portfolio has been generated ─────────────────────────────────
